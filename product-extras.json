@@ -1,0 +1,62 @@
+{
+ "EOFE 50000mAh Power Bank EPB-501F": {
+  "title": "EOFE 50000mAh 22.5W Super Fast Charging Type-C Input & Output Digital Display Torch-Light Power Bank EPB-501F",
+  "brand": "EOFE",
+  "intro": "The EOFE EPB-501F is a 50000mAh power bank with 22.5W super-fast charging, Type-C input and output, a digital display and an LED torch-light. It can charge up to five devices at the same time, and recharges through Type-C, Lightning or Micro input.",
+  "features": [
+   "22.5W super-fast charging",
+   "Type-C input and output",
+   "Digital display",
+   "Charge 5 devices at once",
+   "Type-C, Lightning and Micro input",
+   "LED torch-light",
+   "50000mAh battery capacity"
+  ],
+  "specs": [
+   [
+    "Brand",
+    "EOFE"
+   ],
+   [
+    "Model",
+    "EPB-501F"
+   ],
+   [
+    "Battery capacity",
+    "50000mAh"
+   ],
+   [
+    "Input (Type-C, Lightning and Micro)",
+    "18W"
+   ],
+   [
+    "Output (USB-A1)",
+    "22.5W"
+   ],
+   [
+    "Output (USB-A2, A3, A4)",
+    "5V=2A (10W)"
+   ],
+   [
+    "Output (Type-C)",
+    "20W PD"
+   ],
+   [
+    "Display",
+    "Digital display"
+   ],
+   [
+    "Light",
+    "LED torch-light"
+   ],
+   [
+    "Charges at once",
+    "Up to 5 devices"
+   ],
+   [
+    "Warranty",
+    "365-day warranty badge printed on the pack"
+   ]
+  ]
+ }
+}
