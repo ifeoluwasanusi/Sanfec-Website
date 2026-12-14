@@ -104,7 +104,7 @@ body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:v
 a{color:inherit;text-decoration:none}img{max-width:100%}.w{max-width:1120px;margin:auto;padding:0 20px}
 .top{background:var(--n);color:#fff;text-align:center;padding:9px 14px;font-size:.85rem;font-weight:600}.top a b{color:#fff}
 header{border-bottom:1px solid var(--l);background:#fff;position:sticky;top:0;z-index:20}
-header .w{display:flex;align-items:center;gap:14px;height:62px}header img{height:30px;display:block}.sp{flex:1}
+header .w{display:flex;align-items:center;gap:14px;height:62px}header img{height:24px;width:auto;display:block}.sp{flex:1}
 .back{font-weight:600;font-size:.9rem}.back:hover{color:var(--a)}
 .pill{background:#111;color:#fff;border-radius:99px;padding:9px 16px;font-weight:600;font-size:.9rem;white-space:nowrap}
 .bc{font-size:.85rem;color:var(--m);padding:16px 0 10px}.bc a:hover{color:var(--a)}.bc span{margin:0 6px}
@@ -245,14 +245,15 @@ def page(i):
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{mdesc}">
 <meta name="twitter:image" content="{base}/img/og/{sl}.jpg">
-<link rel="icon" href="/img/logo.webp">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/favicon.png">
 <script type="application/ld+json">{ld}</script>
 <script type="application/ld+json">{crumbs}</script>
 <style>{css}</style>
 </head>
 <body>
 <div class="top"><a href="tel:09068087130">Nationwide Delivery. Call to Order: <b>09068087130</b></a></div>
-<header><div class="w"><a href="/"><img src="/img/logo.webp" alt="Sanfec"></a><span class="sp"></span><a class="back" href="/#shop">Shop</a><a class="pill" href="/#quote">Quote list (<span class="qn">0</span>)</a></div></header>
+<header><div class="w"><a href="/"><img src="/img/logo-lockup.webp" alt="Sanfec" width="682" height="115"></a><span class="sp"></span><a class="back" href="/#shop">Shop</a><a class="pill" href="/#quote">Quote list (<span class="qn">0</span>)</a></div></header>
 <main class="w">
 <nav class="bc" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/#shop">{catname}</a><span>/</span>{name}</nav>
 <div class="pd">
