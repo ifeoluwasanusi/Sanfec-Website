@@ -207,6 +207,7 @@ def page(i):
     spec_html = ('<div class="box"><h2>Specifications</h2><table>%s</table></div>' % "".join(
         "<tr><td>%s</td><td>%s</td></tr>" % (E(k), E(v)) for k, v in specs)) if specs else ""
     intro_html = "<p>%s</p>" % E(ex["intro"]) if ex.get("intro") else ""
+    box_html = ('<div class="box"><h2>What\'s in the box</h2><ul>%s</ul></div>' % "".join("<li>%s</li>" % E(x) for x in ex["box"])) if ex.get("box") else ""
 
     # related: same category, same brand first
     NEAR = {"Power": ["Accessory"], "Accessory": ["Power"], "Laptop": ["Gaming", "Desktop"], "Gaming": ["Laptop", "Desktop"],
@@ -267,6 +268,7 @@ def page(i):
 </div>
 </div>
 <div class="box"><h2>Product details</h2>{intro}{feats}</div>
+{boxes}
 {specs}
 {rel}
 </main>
@@ -281,7 +283,7 @@ def page(i):
         css=CSS, catname=CAT.get(cat, cat), name=E(name), img0=imgs[0] if imgs else p[4], thumbs=thumbs,
         brand=E(brand), h1=E(title_full), from_=from_, pricetxt=naira(price),
         oldtxt=('<s>%s</s><span class="save">Save %s</span>' % (naira(old), naira(old - price))) if old else "",
-        opts=opt_html, wa=E(wa), intro=intro_html, feats=feat_html, specs=spec_html, rel=rel_box,
+        opts=opt_html, wa=E(wa), intro=intro_html, feats=feat_html, specs=spec_html, boxes=box_html, rel=rel_box,
         js=JS % (json.dumps(name, ensure_ascii=False), json.dumps(["/img/%s.webp" % n for n in imgs])))
 
 

@@ -58,5 +58,60 @@
     "365-day warranty badge printed on the pack"
    ]
   ]
+ },
+ "EOFE 20000mAh Power Bank EPB-201": {
+  "title": "EOFE 20000mAh 12W Fast Charging LED Flash-Light Power Bank EPB-201",
+  "brand": "EOFE",
+  "intro": "The EOFE EPB-201 is a 20000mAh power bank with 12W fast charging, dual USB output and an LED torch. It can charge two devices at once, and recharges through Type-C or Micro input.",
+  "features": [
+   "12W fast charging",
+   "Dual USB output",
+   "Charge two devices at once",
+   "Type-C and Micro input",
+   "LED torch",
+   "20000mAh / 74Wh battery capacity"
+  ],
+  "specs": [
+   [
+    "Brand",
+    "EOFE"
+   ],
+   [
+    "Model",
+    "EPB-201"
+   ],
+   [
+    "Battery capacity",
+    "20000mAh / 74Wh"
+   ],
+   [
+    "Input (Type-C and Micro)",
+    "5V=2A"
+   ],
+   [
+    "Output (2 USB)",
+    "5V=2.4A"
+   ],
+   [
+    "Charges at once",
+    "2 devices"
+   ],
+   [
+    "Light",
+    "LED torch"
+   ],
+   [
+    "Colour",
+    "Black"
+   ],
+   [
+    "Warranty",
+    "365-day warranty badge printed on the pack"
+   ]
+  ],
+  "box": [
+   "1 x Power Bank",
+   "1 x Charging Cable"
+  ]
  }
 }
