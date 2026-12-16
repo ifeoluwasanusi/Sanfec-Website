@@ -158,6 +158,7 @@ footer .g{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(210
 .chips button:hover{border-color:#111}.chips button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
 .srt{display:flex;gap:10px;align-items:center;font-size:.88rem;color:var(--m)}.srt select{border:1px solid var(--l);border-radius:8px;padding:8px 10px;font:inherit;color:var(--t);background:#fff}
 .cnt{font-size:.88rem;color:var(--m);margin-bottom:12px}
+.gh{grid-column:1/-1;display:flex;gap:8px;align-items:baseline;font-size:1.15rem;font-weight:800;margin:14px 0 0;padding-bottom:8px;border-bottom:2px solid var(--a)}.gh:first-child{margin-top:0}.gh span{font-size:.85rem;font-weight:500;color:var(--m)}.gh[hidden]{display:none}
 .pg{display:grid;gap:26px 14px;grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:760px){.pg{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .pc{display:flex;flex-direction:column;gap:3px;position:relative}.pc[hidden]{display:none}
 .pc .ph{position:relative;background:#f3f3f3;aspect-ratio:1;overflow:hidden}
@@ -349,9 +350,10 @@ TOPHDR = re.search(r'<div class="top">.*?</header>', sample, re.S).group(0)
 FOOT = re.search(r"<footer>.*?</footer>", sample, re.S).group(0)
 
 LIST_JS = """const Q="sanfec_quote",qn=()=>{try{document.querySelectorAll(".qn").forEach(e=>e.textContent=JSON.parse(localStorage.getItem(Q)||"[]").length)}catch(e){}};qn();
-const g=document.getElementById("pg"),it=[...g.children],so=document.getElementById("so"),ch=[...document.querySelectorAll(".chips button")],cn=document.getElementById("cnt");let f="all";
+const g=document.getElementById("pg"),orig=[...g.children],it=orig.filter(e=>e.classList.contains("pc")),hs=orig.filter(e=>e.classList.contains("gh")),so=document.getElementById("so"),ch=[...document.querySelectorAll(".chips button")],cn=document.getElementById("cnt");let f="all";
 const by={n:(a,b)=>a.dataset.n.localeCompare(b.dataset.n),pa:(a,b)=>a.dataset.p-b.dataset.p,pd:(a,b)=>b.dataset.p-a.dataset.p};
-function run(){it.forEach(e=>e.hidden=!(f=="all"||e.dataset.@KEY@==f));let v=it.filter(e=>!e.hidden);if(so.value)v=v.slice().sort(by[so.value]);v.forEach(e=>g.appendChild(e));cn.textContent=v.length+(v.length==1?" product":" products")}
+function run(){let v;if(f=="all"&&!so.value){orig.forEach(e=>{e.hidden=false;g.appendChild(e)});v=it}else{hs.forEach(h=>h.hidden=true);it.forEach(e=>e.hidden=!(f=="all"||e.dataset.@KEY@==f));v=it.filter(e=>!e.hidden);if(so.value)v=v.slice().sort(by[so.value]);v.forEach(e=>g.appendChild(e))}
+cn.textContent=v.length+(v.length==1?" product":" products")}
 so.onchange=run;ch.forEach(b=>b.onclick=()=>{f=b.dataset.v;ch.forEach(x=>x.setAttribute("aria-pressed",x==b));run()});run();"""
 
 LIST_TPL = """<!DOCTYPE html>
@@ -392,7 +394,9 @@ LIST_TPL = """<!DOCTYPE html>
 """
 
 
-def listing(path, title, desc, h1, intro, crumb, ids, chip_key, chip_items, active_cat=""):
+def listing(path, title, desc, h1, intro, crumb, groups, chip_key, active_cat=""):
+    ids = [j for _, _, g_ in groups for j in g_]
+    chip_items = [(v, lbl, len(g_)) for v, lbl, g_ in groups]
     url = "%s/%s" % (BASE, path)
     chips = ""
     if len(chip_items) > 1:
@@ -408,7 +412,7 @@ def listing(path, title, desc, h1, intro, crumb, ids, chip_key, chip_items, acti
            .replace("@LD@", json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")).replace("@CSS@", CSS)
            .replace("@TOPHDR@", TOPHDR).replace("@CATNAV@", catnav(active_cat)).replace("@CRUMB@", crumb)
            .replace("@H1@", E(h1)).replace("@INTRO@", E(intro)).replace("@CHIPS@", chips)
-           .replace("@CARDS@", "".join(pc_card(j) for j in ids)).replace("@FOOT@", FOOT)
+           .replace("@CARDS@", "".join(("" if len(groups) < 2 else '<h2 class="gh" data-g="%s">%s <span>%d</span></h2>' % (E(v), E(lbl), len(g_))) + "".join(pc_card(j) for j in g_) for v, lbl, g_ in groups)).replace("@FOOT@", FOOT)
            .replace("@JS@", LIST_JS.replace("@KEY@", chip_key)))
     d = os.path.dirname(path)
     os.makedirs(d, exist_ok=True)
@@ -424,24 +428,23 @@ for d_ in ("category", "brand"):
 
 for s_, title_, cats_, intro_ in CATS:
     ids = [j for j in range(len(P)) if P[j][0] in cats_]
-    bc = collections.Counter(brand_of(P[j][1]) for j in ids if brand_of(P[j][1]))
-    brands_ = [b for b, _ in bc.most_common()]
-    chips_ = [(b, b, bc[b]) for b in brands_]
-    top = ", ".join(brands_[:4])
+    bc = collections.Counter(brand_of(P[j][1]) or "Other" for j in ids)
+    groups_ = [(b, b, [j for j in ids if (brand_of(P[j][1]) or "Other") == b]) for b, _ in bc.most_common()]
+    top = ", ".join(b for b, _ in bc.most_common(4) if b != "Other")
     listing("category/" + s_, "%s for sale in Ilorin, Nigeria | Sanfec" % title_,
             "Shop %d %s at Sanfec in Ilorin%s. Prices in naira, delivery across Nigeria and ordering on WhatsApp." % (len(ids), title_.lower(), (", including " + top) if top else ""),
-            title_, intro_, E(title_), ids, "b", chips_, s_)
+            title_, intro_, E(title_), groups_, "b", s_)
 
 bcount = collections.Counter(brand_of(p[1]) for p in P if brand_of(p[1]))
 for b_, n_ in bcount.most_common():
     ids = [j for j in range(len(P)) if brand_of(P[j][1]) == b_]
-    cc = collections.Counter(CATSLUG.get(P[j][0], "") for j in ids)
-    chips_ = [(s, CATTITLE[s], cc[s]) for s, _, _, _ in CATS if cc.get(s)]
-    kinds = ", ".join(CATTITLE[s].lower() for s, _, _, _ in CATS if cc.get(s))
+    groups_ = [(s, CATTITLE[s], [j for j in ids if CATSLUG.get(P[j][0], "") == s]) for s, _, _, _ in CATS]
+    groups_ = [g for g in groups_ if g[2]]
+    kinds = ", ".join(CATTITLE[s].lower() for s, _, _ in groups_)
     listing("brand/" + brand_slug(b_), "%s products in Ilorin, Nigeria | Sanfec" % b_,
             "Shop %d %s products at Sanfec in Ilorin, including %s. Prices in naira, delivery across Nigeria and ordering on WhatsApp." % (n_, b_, kinds),
             "%s products" % b_, "Shop %s at Sanfec in Ilorin, with delivery across Nigeria. Order on WhatsApp or visit our shop." % kinds,
-            '<a href="/#brands">Brands</a><span>/</span>%s' % E(b_), ids, "c", chips_)
+            '<a href="/#brands">Brands</a><span>/</span>%s' % E(b_), groups_, "c")
 
 urls = [BASE + "/"] + ["%s/category/%s" % (BASE, s) for s, _, _, _ in CATS] + ["%s/brand/%s" % (BASE, brand_slug(b)) for b, _ in bcount.most_common()] + ["%s/product/%s" % (BASE, s) for s in slugs]
 with open("sitemap.xml", "w") as f:
