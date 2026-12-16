@@ -39,6 +39,15 @@ naira = lambda v: "₦{:,}".format(v)
 CAT = {"Phone": "Phones", "Laptop": "Laptops", "Gaming": "Gaming laptops", "Desktop": "Desktops",
        "Power": "Power", "Printer": "Printers", "Accessory": "Accessories"}
 
+CATS = [("phones", "Phones", ["Phone"], "iPhones and Samsung Galaxy phones, with delivery across Nigeria."),
+        ("laptops", "Laptops", ["Laptop"], "HP, Dell and Lenovo laptops for work, study and business."),
+        ("gaming", "Gaming laptops and desktops", ["Gaming", "Desktop"], "Alienware, HP OMEN, HP Victus and ASUS ROG machines for gaming and heavy work."),
+        ("printers", "Printers", ["Printer"], "HP printers for the office and home."),
+        ("power", "Power banks and power", ["Power"], "Power banks and backup power to keep your devices running."),
+        ("accessories", "Accessories", ["Accessory"], "Mice, bags and everyday computer accessories.")]
+CATSLUG = {c: s for s, _, cs, _ in CATS for c in cs}
+CATTITLE = {s: t for s, t, _, _ in CATS}
+
 slugs = [slug(p[1]) for p in P]
 dups = {s for s in slugs if slugs.count(s) > 1}
 if dups:
@@ -140,6 +149,25 @@ tr:first-child td{border-top:0}td:first-child{width:42%;background:var(--s);font
 .rc img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:8px}.rc h3{font-size:.92rem;line-height:1.35}.rc b{margin-top:auto}
 footer{background:var(--n);color:#bbb;padding:44px 0 28px;margin-top:30px;font-size:.92rem}footer b{display:block;color:#fff;margin-bottom:8px}
 footer .g{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}footer a:hover{color:var(--a)}
+.cn{border-bottom:1px solid var(--l);background:#fff}.cn .w{display:flex;gap:4px;overflow-x:auto}
+.cn a{flex:0 0 auto;padding:11px 12px;font-size:.88rem;font-weight:600;white-space:nowrap;border-bottom:2px solid transparent}
+.cn a:hover,.cn a[aria-current=page]{color:#c24d00;border-color:var(--a)}
+.lh{padding:8px 0 6px}.lh h1{font-size:1.7rem;line-height:1.25;margin-bottom:6px}.lh p{color:var(--m);max-width:62ch}
+.tb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:18px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{border:1px solid var(--l);background:#fff;border-radius:99px;padding:7px 14px;font:inherit;font-size:.88rem;cursor:pointer}
+.chips button:hover{border-color:#111}.chips button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+.srt{display:flex;gap:10px;align-items:center;font-size:.88rem;color:var(--m)}.srt select{border:1px solid var(--l);border-radius:8px;padding:8px 10px;font:inherit;color:var(--t);background:#fff}
+.cnt{font-size:.88rem;color:var(--m);margin-bottom:12px}
+.pg{display:grid;gap:26px 14px;grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:760px){.pg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pc{display:flex;flex-direction:column;gap:3px;position:relative}.pc[hidden]{display:none}
+.pc .ph{position:relative;background:#f3f3f3;aspect-ratio:1;overflow:hidden}
+.pc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;padding:10px;transition:transform .4s}
+.pc:hover .ph img{transform:scale(1.06)}
+.pc .bd{position:absolute;left:0;top:0;z-index:2;background:var(--a);color:#0b0b0b;font-size:.72rem;font-weight:700;padding:4px 9px}
+.pc small{margin-top:9px;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--m);min-height:1em}
+.pc h3{font-size:.92rem;line-height:1.35;font-weight:600}.pc:hover h3{color:#c24d00}
+.pc .pp{font-weight:800;color:#c24d00;margin-top:2px}.pc .pp s{color:var(--m);font-weight:400;font-size:.82rem;margin-left:6px}
+.bc a{color:inherit}.inf small a:hover{color:#c24d00}
 .bar{display:none}@media(max-width:859px){.bar{display:flex;gap:10px;align-items:center;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--l);padding:10px 14px}
 .bar strong{font-size:1.1rem;flex:0 0 auto}.bar .b{flex:1;padding:11px 14px}body{padding-bottom:70px}}"""
 
@@ -155,6 +183,27 @@ tn.onclick=e=>{const b=e.target.closest("[data-k]");if(b)show(+b.dataset.k)};
 let sx=0;main.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
 main.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)show(at+(d<0?1:-1))});
 document.addEventListener("keydown",e=>{if(e.key=="ArrowLeft")show(at-1);if(e.key=="ArrowRight")show(at+1)})}"""
+
+
+def brand_slug(b):
+    return slug(b)
+
+
+def pc_card(j):
+    p = P[j]
+    b = brand_of(p[1])
+    imgs = images_for(j)
+    old = p[7] if len(p) > 7 and p[7] and p[7] > p[3] else 0
+    badge = '<span class="bd">Save %s</span>' % naira(old - p[3]) if old else ""
+    price = ("From " if "₦" in p[2] else "") + naira(p[3]) + ("<s>%s</s>" % naira(old) if old else "")
+    return ('<a class="pc" href="/product/%s" data-n="%s" data-p="%d" data-b="%s" data-c="%s"><div class="ph"><img src="/img/%s.webp" alt="%s" loading="lazy">%s</div>'
+            '<small>%s</small><h3>%s</h3><span class="pp">%s</span></a>') % (
+        slugs[j], E(p[1].lower()), p[3], E(b), CATSLUG.get(p[0], ""), imgs[0] if imgs else p[4], E(p[1]), badge, E(b), E(p[1]), price)
+
+
+def catnav(active=""):
+    links = "".join('<a href="/category/%s"%s>%s</a>' % (s, ' aria-current="page"' if s == active else "", E(t)) for s, t, _, _ in CATS)
+    return '<nav class="cn" aria-label="Product types"><div class="w">%s<a href="/#brands">Brands</a></div></nav>' % links
 
 
 def page(i):
@@ -194,7 +243,7 @@ def page(i):
         ld["brand"] = {"@type": "Brand", "name": brand}
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
-        {"@type": "ListItem", "position": 2, "name": CAT.get(cat, cat), "item": BASE + "/#shop"},
+        {"@type": "ListItem", "position": 2, "name": CATTITLE.get(CATSLUG.get(cat, ""), CAT.get(cat, cat)), "item": BASE + "/category/" + CATSLUG.get(cat, "")},
         {"@type": "ListItem", "position": 3, "name": name, "item": url}]}
 
     thumbs = "".join('<button aria-label="Photo %d" data-k="%d"><img src="/img/%s.webp" alt=""></button>' % (k + 1, k, n)
@@ -216,11 +265,8 @@ def page(i):
                   key=lambda j: (brand_of(P[j][1]) != brand, abs(P[j][3] - price)))
     near = sorted([j for j in range(len(P)) if P[j][0] in NEAR.get(cat, [])], key=lambda j: abs(P[j][3] - price))
     rel = same + near
-    rel_html = "".join(
-        '<a class="rc" href="/product/%s"><img src="/img/%s.webp" alt="%s" loading="lazy"><h3>%s</h3><b>%s%s</b></a>' % (
-            slugs[j], P[j][4], E(P[j][1]), E(P[j][1]), "From " if re.search("₦", P[j][2]) else "", naira(P[j][3]))
-        for j in rel[:4])
-    rel_box = '<div class="box"><h2>You may also like</h2><div class="rel">%s</div></div>' % rel_html if rel_html else ""
+    rel_html = "".join(pc_card(j) for j in rel[:4])
+    rel_box = '<div class="box"><h2>You may also like</h2><div class="pg">%s</div></div>' % rel_html if rel_html else ""
 
     return """<!DOCTYPE html>
 <html lang="en">
@@ -254,12 +300,13 @@ def page(i):
 <body>
 <div class="top"><a href="tel:09068087130">Nationwide Delivery. Call to Order: <b>09068087130</b></a></div>
 <header><div class="w"><a href="/"><img src="/img/logo-lockup.webp" alt="Sanfec" width="682" height="115"></a><span class="sp"></span><a class="back" href="/#shop">Shop</a><a class="pill" href="/#quote">Quote list (<span class="qn">0</span>)</a></div></header>
+{catnav}
 <main class="w">
-<nav class="bc" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/#shop">{catname}</a><span>/</span>{name}</nav>
+<nav class="bc" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/category/{catslug}">{catname}</a><span>/</span>{name}</nav>
 <div class="pd">
 <div class="gal"><div class="mw"><img id="main" class="main" src="/img/{img0}.webp" alt="{name}"><button class="ga gp" aria-label="Previous photo">&#8249;</button><button class="ga gn" aria-label="Next photo">&#8250;</button></div><div class="tn" id="tn">{thumbs}</div></div>
 <div class="inf">
-<small>{brand}</small>
+<small>{brandlink}</small>
 <h1>{h1}</h1>
 <div class="price">{from_}{pricetxt}{oldtxt}</div>
 <p class="note">Call or message us to confirm availability before you pay.</p>
@@ -281,8 +328,8 @@ def page(i):
 """.format(
         title=E(page_title), mdesc=E(meta_desc), url=url, base=BASE, sl=sl, price=price,
         ld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"), crumbs=json.dumps(crumbs, ensure_ascii=False),
-        css=CSS, catname=CAT.get(cat, cat), name=E(name), img0=imgs[0] if imgs else p[4], thumbs=thumbs,
-        brand=E(brand), h1=E(title_full), from_=from_, pricetxt=naira(price),
+        css=CSS, catname=CATTITLE.get(CATSLUG.get(cat, ""), CAT.get(cat, cat)), catslug=CATSLUG.get(cat, ""), catnav=catnav(CATSLUG.get(cat, "")), name=E(name), img0=imgs[0] if imgs else p[4], thumbs=thumbs,
+        brand=E(brand), brandlink=('<a href="/brand/%s">%s</a>' % (brand_slug(brand), E(brand))) if brand else "", h1=E(title_full), from_=from_, pricetxt=naira(price),
         oldtxt=('<s>%s</s><span class="save">Save %s</span>' % (naira(old), naira(old - price))) if old else "",
         opts=opt_html, wa=E(wa), intro=intro_html, feats=feat_html, specs=spec_html, boxes=box_html, rel=rel_box,
         js=JS % (json.dumps(name, ensure_ascii=False), json.dumps(["/img/%s.webp" % n for n in imgs])))
@@ -295,11 +342,112 @@ for f in os.listdir("product"):
 for i in range(len(P)):
     open("product/%s.html" % slugs[i], "w", encoding="utf-8").write(page(i))
 
-urls = [BASE + "/"] + ["%s/product/%s" % (BASE, s) for s in slugs]
+
+# ---------- category and brand listing pages ----------
+sample = open("product/%s.html" % slugs[0], encoding="utf-8").read()
+TOPHDR = re.search(r'<div class="top">.*?</header>', sample, re.S).group(0)
+FOOT = re.search(r"<footer>.*?</footer>", sample, re.S).group(0)
+
+LIST_JS = """const Q="sanfec_quote",qn=()=>{try{document.querySelectorAll(".qn").forEach(e=>e.textContent=JSON.parse(localStorage.getItem(Q)||"[]").length)}catch(e){}};qn();
+const g=document.getElementById("pg"),it=[...g.children],so=document.getElementById("so"),ch=[...document.querySelectorAll(".chips button")],cn=document.getElementById("cnt");let f="all";
+const by={n:(a,b)=>a.dataset.n.localeCompare(b.dataset.n),pa:(a,b)=>a.dataset.p-b.dataset.p,pd:(a,b)=>b.dataset.p-a.dataset.p};
+function run(){it.forEach(e=>e.hidden=!(f=="all"||e.dataset.@KEY@==f));let v=it.filter(e=>!e.hidden);if(so.value)v=v.slice().sort(by[so.value]);v.forEach(e=>g.appendChild(e));cn.textContent=v.length+(v.length==1?" product":" products")}
+so.onchange=run;ch.forEach(b=>b.onclick=()=>{f=b.dataset.v;ch.forEach(x=>x.setAttribute("aria-pressed",x==b));run()});run();"""
+
+LIST_TPL = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@TITLE@</title>
+<meta name="description" content="@DESC@">
+<link rel="canonical" href="@URL@">
+<meta name="theme-color" content="#ff6400">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sanfec">
+<meta property="og:title" content="@TITLE@">
+<meta property="og:description" content="@DESC@">
+<meta property="og:url" content="@URL@">
+<meta property="og:image" content="@BASE@/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/favicon.png">
+<script type="application/ld+json">@LD@</script>
+<style>@CSS@</style>
+</head>
+<body>
+@TOPHDR@
+@CATNAV@
+<main class="w">
+<nav class="bc" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>@CRUMB@</nav>
+<div class="lh"><h1>@H1@</h1><p>@INTRO@</p></div>
+<div class="tb"><div class="chips" aria-label="Filter">@CHIPS@</div><label class="srt">Sort <select id="so" aria-label="Sort products"><option value="">Featured</option><option value="n">Name, A to Z</option><option value="pa">Price, low to high</option><option value="pd">Price, high to low</option></select></label></div>
+<p class="cnt" id="cnt"></p>
+<div class="pg" id="pg">@CARDS@</div>
+</main>
+@FOOT@
+<script>@JS@</script>
+</body>
+</html>
+"""
+
+
+def listing(path, title, desc, h1, intro, crumb, ids, chip_key, chip_items, active_cat=""):
+    url = "%s/%s" % (BASE, path)
+    chips = ""
+    if len(chip_items) > 1:
+        chips = '<button data-v="all" aria-pressed="true">All (%d)</button>' % len(ids) + "".join(
+            '<button data-v="%s" aria-pressed="false">%s (%d)</button>' % (E(v), E(lbl), n) for v, lbl, n in chip_items)
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+            {"@type": "ListItem", "position": 2, "name": h1, "item": url}]},
+        {"@type": "CollectionPage", "name": h1, "url": url, "mainEntity": {"@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": k + 1, "url": "%s/product/%s" % (BASE, slugs[j]), "name": P[j][1]} for k, j in enumerate(ids)]}}]}
+    out = (LIST_TPL.replace("@TITLE@", E(title)).replace("@DESC@", E(desc)).replace("@URL@", url).replace("@BASE@", BASE)
+           .replace("@LD@", json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")).replace("@CSS@", CSS)
+           .replace("@TOPHDR@", TOPHDR).replace("@CATNAV@", catnav(active_cat)).replace("@CRUMB@", crumb)
+           .replace("@H1@", E(h1)).replace("@INTRO@", E(intro)).replace("@CHIPS@", chips)
+           .replace("@CARDS@", "".join(pc_card(j) for j in ids)).replace("@FOOT@", FOOT)
+           .replace("@JS@", LIST_JS.replace("@KEY@", chip_key)))
+    d = os.path.dirname(path)
+    os.makedirs(d, exist_ok=True)
+    open(path + ".html", "w", encoding="utf-8").write(out)
+
+
+import collections
+for d_ in ("category", "brand"):
+    os.makedirs(d_, exist_ok=True)
+    for f_ in os.listdir(d_):
+        if f_.endswith(".html"):
+            os.remove(os.path.join(d_, f_))
+
+for s_, title_, cats_, intro_ in CATS:
+    ids = [j for j in range(len(P)) if P[j][0] in cats_]
+    bc = collections.Counter(brand_of(P[j][1]) for j in ids if brand_of(P[j][1]))
+    brands_ = [b for b, _ in bc.most_common()]
+    chips_ = [(b, b, bc[b]) for b in brands_]
+    top = ", ".join(brands_[:4])
+    listing("category/" + s_, "%s for sale in Ilorin, Nigeria | Sanfec" % title_,
+            "Shop %d %s at Sanfec in Ilorin%s. Prices in naira, delivery across Nigeria and ordering on WhatsApp." % (len(ids), title_.lower(), (", including " + top) if top else ""),
+            title_, intro_, E(title_), ids, "b", chips_, s_)
+
+bcount = collections.Counter(brand_of(p[1]) for p in P if brand_of(p[1]))
+for b_, n_ in bcount.most_common():
+    ids = [j for j in range(len(P)) if brand_of(P[j][1]) == b_]
+    cc = collections.Counter(CATSLUG.get(P[j][0], "") for j in ids)
+    chips_ = [(s, CATTITLE[s], cc[s]) for s, _, _, _ in CATS if cc.get(s)]
+    kinds = ", ".join(CATTITLE[s].lower() for s, _, _, _ in CATS if cc.get(s))
+    listing("brand/" + brand_slug(b_), "%s products in Ilorin, Nigeria | Sanfec" % b_,
+            "Shop %d %s products at Sanfec in Ilorin, including %s. Prices in naira, delivery across Nigeria and ordering on WhatsApp." % (n_, b_, kinds),
+            "%s products" % b_, "Shop %s at Sanfec in Ilorin, with delivery across Nigeria. Order on WhatsApp or visit our shop." % kinds,
+            '<a href="/#brands">Brands</a><span>/</span>%s' % E(b_), ids, "c", chips_)
+
+urls = [BASE + "/"] + ["%s/category/%s" % (BASE, s) for s, _, _, _ in CATS] + ["%s/brand/%s" % (BASE, brand_slug(b)) for b, _ in bcount.most_common()] + ["%s/product/%s" % (BASE, s) for s in slugs]
 with open("sitemap.xml", "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for k, u in enumerate(urls):
         f.write("  <url><loc>%s</loc><changefreq>%s</changefreq><priority>%s</priority></url>\n" % (
-            u, "weekly" if k == 0 else "monthly", "1.0" if k == 0 else "0.8"))
+            u, "weekly" if k == 0 else "monthly", "1.0" if k == 0 else ("0.9" if "/product/" not in u else "0.8")))
     f.write("</urlset>\n")
 print("Built %d product pages, share images and sitemap." % len(P))
