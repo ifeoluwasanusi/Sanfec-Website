@@ -113,5 +113,74 @@
    "1 x Power Bank",
    "1 x Charging Cable"
   ]
+ },
+ "UK Used iPhone 14 Pro (128GB)": {
+  "title": "UK Used Apple iPhone 14 Pro, 128GB, Space Black (Physical SIM + eSIM)",
+  "brand": "Apple",
+  "intro": "A UK used Apple iPhone 14 Pro with 128GB storage in Space Black. It has a 6.1-inch screen, 6GB RAM and the Apple A16 Bionic chip, supports 5G, takes a physical SIM plus eSIM, and is unlocked for all carriers.",
+  "features": [
+   "UK used",
+   "128GB storage",
+   "Space Black",
+   "6.1-inch screen",
+   "Apple A16 Bionic chip",
+   "5G",
+   "Physical SIM + eSIM",
+   "Unlocked for all carriers"
+  ],
+  "specs": [
+   [
+    "Brand",
+    "Apple"
+   ],
+   [
+    "Model name",
+    "iPhone 14 Pro"
+   ],
+   [
+    "Condition",
+    "UK used"
+   ],
+   [
+    "Colour",
+    "Space Black"
+   ],
+   [
+    "Memory storage capacity",
+    "128 GB"
+   ],
+   [
+    "RAM memory installed size",
+    "6 GB"
+   ],
+   [
+    "CPU model",
+    "Apple A16 Bionic"
+   ],
+   [
+    "CPU speed",
+    "3.46 GHz"
+   ],
+   [
+    "Screen size",
+    "6.1 inches"
+   ],
+   [
+    "Operating system",
+    "iOS 16"
+   ],
+   [
+    "SIM",
+    "Physical SIM + eSIM"
+   ],
+   [
+    "Cellular technology",
+    "5G"
+   ],
+   [
+    "Wireless carrier",
+    "Unlocked for all carriers"
+   ]
+  ]
  }
 }
