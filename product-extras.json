@@ -182,5 +182,65 @@
     "Unlocked for all carriers"
    ]
   ]
+ },
+ "Apple iPhone 14 (128GB)": {
+  "title": "Apple iPhone 14, 128GB, Midnight (Unlocked, 5G)",
+  "brand": "Apple",
+  "intro": "The Apple iPhone 14 with 128GB storage in Midnight. It has a 6.1-inch screen and the Apple A15 Bionic chip, supports 5G, and is unlocked for all carriers.",
+  "features": [
+   "128GB storage",
+   "Midnight",
+   "6.1-inch screen",
+   "Apple A15 Bionic chip",
+   "5G",
+   "Unlocked for all carriers",
+   "iOS 16"
+  ],
+  "specs": [
+   [
+    "Brand",
+    "Apple"
+   ],
+   [
+    "Model name",
+    "iPhone 14"
+   ],
+   [
+    "Colour",
+    "Midnight"
+   ],
+   [
+    "Memory storage capacity",
+    "128 GB"
+   ],
+   [
+    "RAM memory installed size",
+    "6 GB"
+   ],
+   [
+    "CPU model",
+    "Apple A15 Bionic"
+   ],
+   [
+    "CPU speed",
+    "3.23 GHz"
+   ],
+   [
+    "Screen size",
+    "6.1 inches"
+   ],
+   [
+    "Operating system",
+    "iOS 16"
+   ],
+   [
+    "Cellular technology",
+    "5G"
+   ],
+   [
+    "Wireless carrier",
+    "Unlocked for all carriers"
+   ]
+  ]
  }
 }
