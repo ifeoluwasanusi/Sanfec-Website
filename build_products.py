@@ -8,7 +8,7 @@ keyed by the exact product name used in index.html.
 
 Run from the repo root:  python3 build_products.py
 """
-import html, json, os, re, sys
+import html, json, os, re, sys, urllib.parse
 from PIL import Image, ImageDraw
 
 BASE = "https://www.sanfec.com"
@@ -107,6 +107,10 @@ def og_image(i, sl, imgs):
     canvas.save("img/og/%s.jpg" % sl, quality=84, optimize=True)
 
 
+SWAP_URL = "https://wa.me/2349068087130?text=" + urllib.parse.quote("Hello Sanfec, I want to swap my old phone.\nMy phone (model and storage): \nCondition: \nThe phone I want: ")
+SWAP_BANNER = ('<div class="sw"><div><h2>Swap your old phone</h2><p>Send us the model and condition of your phone. We will tell you the swap price on WhatsApp.</p></div>'
+               '<a class="b" href="%s" target="_blank" rel="noopener">Ask about a swap</a></div>' % SWAP_URL)
+
 CSS = """:root{--a:#ff6400;--n:#0b0b0b;--t:#111;--m:#5f5f5f;--l:#e6e6e6;--s:#f5f5f5}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
 body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:#fff}
@@ -169,6 +173,7 @@ footer .g{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(210
 .pc h3{font-size:.92rem;line-height:1.35;font-weight:600}.pc:hover h3{color:#c24d00}
 .pc .pp{font-weight:800;color:#c24d00;margin-top:2px}.pc .pp s{color:var(--m);font-weight:400;font-size:.82rem;margin-left:6px}
 .bc a{color:inherit}.inf small a:hover{color:#c24d00}
+.sw{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;background:#111;color:#fff;border-radius:16px;padding:22px;margin:6px 0 4px}.sw h2{font-size:1.2rem;margin-bottom:4px}.sw p{color:#cfcfcf;max-width:52ch;margin:0}.sw .b{white-space:nowrap}.sw .b:hover{background:#fff;border-color:#fff;color:#111}
 .bar{display:none}@media(max-width:859px){.bar{display:flex;gap:10px;align-items:center;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--l);padding:10px 14px}
 .bar strong{font-size:1.1rem;flex:0 0 auto}.bar .b{flex:1;padding:11px 14px}body{padding-bottom:70px}}"""
 
@@ -313,7 +318,7 @@ def page(i):
 <p class="note">Call or message us to confirm availability before you pay.</p>
 {opts}
 <div class="acts"><a class="b full" href="{wa}" target="_blank" rel="noopener">Order on WhatsApp</a><button class="b o addq" type="button">Add to quote</button><a class="b o" href="tel:09068087130">Call 09068087130</a></div>
-<div class="tr"><div><b>Delivery</b><span>Across Nigeria. Cost and timing are confirmed before you pay.</span></div><div><b>Pick up</b><span>At our shop: T K No 47, Taiwo Isale, adjacent ECWA Church, Ilorin.</span></div><div><b>Warranty</b><span>Terms depend on the product and are stated on your quote.</span></div></div>
+<div class="tr"><div><b>Delivery</b><span>Across Nigeria. Cost and timing are confirmed before you pay.</span></div><div><b>Pick up</b><span>At our shop: T&amp;K Plaza, Taiwo Isale, adjacent ECWA Church, Ilorin.</span></div><div><b>Warranty</b><span>Terms depend on the product and are stated on your quote.</span></div>{swaprow}</div>
 </div>
 </div>
 <div class="box"><h2>Product details</h2>{intro}{feats}</div>
@@ -321,7 +326,7 @@ def page(i):
 {specs}
 {rel}
 </main>
-<footer><div class="w"><div class="g"><div><b>Contact</b>Phone: <a href="tel:09068087130">09068087130</a>, <a href="tel:07045390372">07045390372</a><br>Email: <a href="mailto:sanfecinvetmentltd@gmail.com">sanfecinvetmentltd@gmail.com</a><br>Address: T K No 47, Taiwo Isale, adjacent ECWA Church, Ilorin, Kwara State<br>Instagram: <a href="https://www.instagram.com/sanfec_officials01" target="_blank" rel="noopener">@sanfec_officials01</a><br>Google: <a href="https://share.google/xrOroHmlfoXBeZV0s" target="_blank" rel="noopener">Find us on Google</a></div><div><b>Opening hours</b>Mon: 8:00am to 6:30pm<br>Tue to Fri: 8:30am to 6:00pm<br>Sat: 10:30am to 5:00pm<br>Sun: Closed</div><div><b>Shop</b><a href="/#shop">All products</a><br><a href="/#quote">Your quote list</a><br><a href="/#business">Corporate orders</a><br><a href="/#faq">FAQ</a></div></div><p style="margin-top:26px;font-size:.85rem">© 2026 Sanfec</p></div></footer>
+<footer><div class="w"><div class="g"><div><b>Contact</b>Phone: <a href="tel:09068087130">09068087130</a>, <a href="tel:07045390372">07045390372</a><br>Email: <a href="mailto:sanfecinvetmentltd@gmail.com">sanfecinvetmentltd@gmail.com</a><br>Address: T&amp;K Plaza, Taiwo Isale, adjacent ECWA Church, Ilorin, Kwara State<br>Instagram: <a href="https://www.instagram.com/sanfec_officials01" target="_blank" rel="noopener">@sanfec_officials01</a><br>Google: <a href="https://share.google/xrOroHmlfoXBeZV0s" target="_blank" rel="noopener">Find us on Google</a></div><div><b>Opening hours</b>Mon: 8:00am to 6:30pm<br>Tue to Fri: 8:30am to 6:00pm<br>Sat: 10:30am to 5:00pm<br>Sun: Closed</div><div><b>Shop</b><a href="/#shop">All products</a><br><a href="/#quote">Your quote list</a><br><a href="/#business">Corporate orders</a><br><a href="/#faq">FAQ</a></div></div><p style="margin-top:26px;font-size:.85rem">© 2026 Sanfec</p></div></footer>
 <div class="bar"><strong>{from_}{pricetxt}</strong><a class="b" href="{wa}" target="_blank" rel="noopener">Order on WhatsApp</a></div>
 <script>{js}</script>
 </body>
@@ -332,7 +337,7 @@ def page(i):
         css=CSS, catname=CATTITLE.get(CATSLUG.get(cat, ""), CAT.get(cat, cat)), catslug=CATSLUG.get(cat, ""), catnav=catnav(CATSLUG.get(cat, "")), name=E(name), img0=imgs[0] if imgs else p[4], thumbs=thumbs,
         brand=E(brand), brandlink=('<a href="/brand/%s">%s</a>' % (brand_slug(brand), E(brand))) if brand else "", h1=E(title_full), from_=from_, pricetxt=naira(price),
         oldtxt=('<s>%s</s><span class="save">Save %s</span>' % (naira(old), naira(old - price))) if old else "",
-        opts=opt_html, wa=E(wa), intro=intro_html, feats=feat_html, specs=spec_html, boxes=box_html, rel=rel_box,
+        opts=opt_html, swaprow=('<div><b>Swap</b><span>Have an old phone? Send us its model and condition and we will tell you the swap price. <a href="%s" target="_blank" rel="noopener" style="color:#c24d00;font-weight:600">Ask about a swap</a></span></div>' % E(SWAP_URL)) if cat == "Phone" else "", wa=E(wa), intro=intro_html, feats=feat_html, specs=spec_html, boxes=box_html, rel=rel_box,
         js=JS % (json.dumps(name, ensure_ascii=False), json.dumps(["/img/%s.webp" % n for n in imgs])))
 
 
@@ -350,11 +355,13 @@ TOPHDR = re.search(r'<div class="top">.*?</header>', sample, re.S).group(0)
 FOOT = re.search(r"<footer>.*?</footer>", sample, re.S).group(0)
 
 LIST_JS = """const Q="sanfec_quote",qn=()=>{try{document.querySelectorAll(".qn").forEach(e=>e.textContent=JSON.parse(localStorage.getItem(Q)||"[]").length)}catch(e){}};qn();
-const g=document.getElementById("pg"),orig=[...g.children],it=orig.filter(e=>e.classList.contains("pc")),hs=orig.filter(e=>e.classList.contains("gh")),so=document.getElementById("so"),ch=[...document.querySelectorAll(".chips button")],cn=document.getElementById("cnt");let f="all";
+const g=document.getElementById("pg"),orig=[...g.children],it=orig.filter(e=>e.classList.contains("pc")),hs=orig.filter(e=>e.classList.contains("gh")),so=document.getElementById("so"),ps=document.getElementById("ps"),ch=[...document.querySelectorAll(".chips button")],cn=document.getElementById("cnt");let f="all";
 const by={n:(a,b)=>a.dataset.n.localeCompare(b.dataset.n),pa:(a,b)=>a.dataset.p-b.dataset.p,pd:(a,b)=>b.dataset.p-a.dataset.p};
-function run(){let v;if(f=="all"&&!so.value){orig.forEach(e=>{e.hidden=false;g.appendChild(e)});v=it}else{hs.forEach(h=>h.hidden=true);it.forEach(e=>e.hidden=!(f=="all"||e.dataset.@KEY@==f));v=it.filter(e=>!e.hidden);if(so.value)v=v.slice().sort(by[so.value]);v.forEach(e=>g.appendChild(e))}
-cn.textContent=v.length+(v.length==1?" product":" products")}
-so.onchange=run;ch.forEach(b=>b.onclick=()=>{f=b.dataset.v;ch.forEach(x=>x.setAttribute("aria-pressed",x==b));run()});run();"""
+function run(){const[lo,hi]=ps.value?ps.value.split("-").map(Number):[0,0],inr=e=>!ps.value||(+e.dataset.p>=lo&&+e.dataset.p<(hi||1e12));let v;
+if(f=="all"&&!so.value){orig.forEach(e=>g.appendChild(e));it.forEach(e=>e.hidden=!inr(e));hs.forEach(h=>h.hidden=!it.some(e=>e.dataset.@KEY@==h.dataset.g&&!e.hidden));v=it.filter(e=>!e.hidden)}
+else{hs.forEach(h=>h.hidden=true);it.forEach(e=>e.hidden=!((f=="all"||e.dataset.@KEY@==f)&&inr(e)));v=it.filter(e=>!e.hidden);if(so.value)v=v.slice().sort(by[so.value]);v.forEach(e=>g.appendChild(e))}
+cn.textContent=v.length?v.length+(v.length==1?" product":" products"):"No products in this price range."}
+so.onchange=ps.onchange=run;ch.forEach(b=>b.onclick=()=>{f=b.dataset.v;ch.forEach(x=>x.setAttribute("aria-pressed",x==b));run()});run();"""
 
 LIST_TPL = """<!DOCTYPE html>
 <html lang="en">
@@ -383,7 +390,8 @@ LIST_TPL = """<!DOCTYPE html>
 <main class="w">
 <nav class="bc" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>@CRUMB@</nav>
 <div class="lh"><h1>@H1@</h1><p>@INTRO@</p></div>
-<div class="tb"><div class="chips" aria-label="Filter">@CHIPS@</div><label class="srt">Sort <select id="so" aria-label="Sort products"><option value="">Featured</option><option value="n">Name, A to Z</option><option value="pa">Price, low to high</option><option value="pd">Price, high to low</option></select></label></div>
+@BANNER@
+<div class="tb"><div class="chips" aria-label="Filter">@CHIPS@</div><label class="srt">Price <select id="ps" aria-label="Filter by price"><option value="">Any price</option><option value="0-50000">Under ₦50K</option><option value="50000-150000">₦50K to ₦150K</option><option value="150000-300000">₦150K to ₦300K</option><option value="300000-500000">₦300K to ₦500K</option><option value="500000-">₦500K and above</option></select></label><label class="srt">Sort <select id="so" aria-label="Sort products"><option value="">Featured</option><option value="n">Name, A to Z</option><option value="pa">Price, low to high</option><option value="pd">Price, high to low</option></select></label></div>
 <p class="cnt" id="cnt"></p>
 <div class="pg" id="pg">@CARDS@</div>
 </main>
@@ -394,7 +402,7 @@ LIST_TPL = """<!DOCTYPE html>
 """
 
 
-def listing(path, title, desc, h1, intro, crumb, groups, chip_key, active_cat=""):
+def listing(path, title, desc, h1, intro, crumb, groups, chip_key, active_cat="", banner=""):
     ids = [j for _, _, g_ in groups for j in g_]
     chip_items = [(v, lbl, len(g_)) for v, lbl, g_ in groups]
     url = "%s/%s" % (BASE, path)
@@ -411,7 +419,7 @@ def listing(path, title, desc, h1, intro, crumb, groups, chip_key, active_cat=""
     out = (LIST_TPL.replace("@TITLE@", E(title)).replace("@DESC@", E(desc)).replace("@URL@", url).replace("@BASE@", BASE)
            .replace("@LD@", json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")).replace("@CSS@", CSS)
            .replace("@TOPHDR@", TOPHDR).replace("@CATNAV@", catnav(active_cat)).replace("@CRUMB@", crumb)
-           .replace("@H1@", E(h1)).replace("@INTRO@", E(intro)).replace("@CHIPS@", chips)
+           .replace("@BANNER@", banner).replace("@H1@", E(h1)).replace("@INTRO@", E(intro)).replace("@CHIPS@", chips)
            .replace("@CARDS@", "".join(("" if len(groups) < 2 else '<h2 class="gh" data-g="%s">%s <span>%d</span></h2>' % (E(v), E(lbl), len(g_))) + "".join(pc_card(j) for j in g_) for v, lbl, g_ in groups)).replace("@FOOT@", FOOT)
            .replace("@JS@", LIST_JS.replace("@KEY@", chip_key)))
     d = os.path.dirname(path)
@@ -433,7 +441,7 @@ for s_, title_, cats_, intro_ in CATS:
     top = ", ".join(b for b, _ in bc.most_common(4) if b != "Other")
     listing("category/" + s_, "%s for sale in Ilorin, Nigeria | Sanfec" % title_,
             "Shop %d %s at Sanfec in Ilorin%s. Prices in naira, delivery across Nigeria and ordering on WhatsApp." % (len(ids), title_.lower(), (", including " + top) if top else ""),
-            title_, intro_, E(title_), groups_, "b", s_)
+            title_, intro_, E(title_), groups_, "b", s_, SWAP_BANNER if s_ == "phones" else "")
 
 bcount = collections.Counter(brand_of(p[1]) for p in P if brand_of(p[1]))
 for b_, n_ in bcount.most_common():
@@ -444,7 +452,7 @@ for b_, n_ in bcount.most_common():
     listing("brand/" + brand_slug(b_), "%s products in Ilorin, Nigeria | Sanfec" % b_,
             "Shop %d %s products at Sanfec in Ilorin, including %s. Prices in naira, delivery across Nigeria and ordering on WhatsApp." % (n_, b_, kinds),
             "%s products" % b_, "Shop %s at Sanfec in Ilorin, with delivery across Nigeria. Order on WhatsApp or visit our shop." % kinds,
-            '<a href="/#brands">Brands</a><span>/</span>%s' % E(b_), groups_, "c")
+            '<a href="/#brands">Brands</a><span>/</span>%s' % E(b_), groups_, "c", "", SWAP_BANNER if b_ in ("Apple", "Samsung") else "")
 
 urls = [BASE + "/"] + ["%s/category/%s" % (BASE, s) for s, _, _, _ in CATS] + ["%s/brand/%s" % (BASE, brand_slug(b)) for b, _ in bcount.most_common()] + ["%s/product/%s" % (BASE, s) for s in slugs]
 with open("sitemap.xml", "w") as f:
