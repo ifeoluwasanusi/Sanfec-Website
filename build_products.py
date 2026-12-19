@@ -318,7 +318,7 @@ def page(i):
 <p class="note">Call or message us to confirm availability before you pay.</p>
 {opts}
 <div class="acts"><a class="b full" href="{wa}" target="_blank" rel="noopener">Order on WhatsApp</a><button class="b o addq" type="button">Add to quote</button><a class="b o" href="tel:09068087130">Call 09068087130</a></div>
-<div class="tr"><div><b>Delivery</b><span>Across Nigeria. Cost and timing are confirmed before you pay.</span></div><div><b>Pick up</b><span>At our shop: T&amp;K Plaza, Taiwo Isale, adjacent ECWA Church, Ilorin.</span></div><div><b>Warranty</b><span>Terms depend on the product and are stated on your quote.</span></div>{swaprow}</div>
+<div class="tr"><div><b>Delivery</b><span>Across Nigeria. Cost and timing are confirmed before you pay.</span></div><div><b>Pick up</b><span>At our shop in Ilorin. Our address is at the bottom of this page.</span></div><div><b>Warranty</b><span>Terms depend on the product and are stated on your quote.</span></div>{swaprow}</div>
 </div>
 </div>
 <div class="box"><h2>Product details</h2>{intro}{feats}</div>
@@ -326,7 +326,7 @@ def page(i):
 {specs}
 {rel}
 </main>
-<footer><div class="w"><div class="g"><div><b>Contact</b>Phone: <a href="tel:09068087130">09068087130</a>, <a href="tel:07045390372">07045390372</a><br>Email: <a href="mailto:sanfecinvetmentltd@gmail.com">sanfecinvetmentltd@gmail.com</a><br>Address: T&amp;K Plaza, Taiwo Isale, adjacent ECWA Church, Ilorin, Kwara State<br>Instagram: <a href="https://www.instagram.com/sanfec_officials01" target="_blank" rel="noopener">@sanfec_officials01</a><br>Google: <a href="https://share.google/xrOroHmlfoXBeZV0s" target="_blank" rel="noopener">Find us on Google</a></div><div><b>Opening hours</b>Mon: 8:00am to 6:30pm<br>Tue to Fri: 8:30am to 6:00pm<br>Sat: 10:30am to 5:00pm<br>Sun: Closed</div><div><b>Shop</b><a href="/#shop">All products</a><br><a href="/#quote">Your quote list</a><br><a href="/#business">Corporate orders</a><br><a href="/#faq">FAQ</a></div></div><p style="margin-top:26px;font-size:.85rem">© 2026 Sanfec</p></div></footer>
+<footer><div class="w"><div class="g"><div><b>Contact</b>Phone: <a href="tel:09068087130">09068087130</a>, <a href="tel:07045390372">07045390372</a><br>Email: <a href="mailto:sanfecinvetmentltd@gmail.com">sanfecinvetmentltd@gmail.com</a><br>Address: T&amp;K Plaza, No. 47, Taiwo Isale, adjacent ECWA Church, Ilorin, Kwara State<br>Instagram: <a href="https://www.instagram.com/sanfec_officials01" target="_blank" rel="noopener">@sanfec_officials01</a><br>Google: <a href="https://share.google/xrOroHmlfoXBeZV0s" target="_blank" rel="noopener">Find us on Google</a></div><div><b>Opening hours</b>Mon: 8:00am to 6:30pm<br>Tue to Fri: 8:30am to 6:00pm<br>Sat: 10:30am to 5:00pm<br>Sun: Closed</div><div><b>Shop</b><a href="/#shop">All products</a><br><a href="/#quote">Your quote list</a><br><a href="/#business">Corporate orders</a><br><a href="/#faq">FAQ</a></div></div><p style="margin-top:26px;font-size:.85rem">© 2026 Sanfec</p></div></footer>
 <div class="bar"><strong>{from_}{pricetxt}</strong><a class="b" href="{wa}" target="_blank" rel="noopener">Order on WhatsApp</a></div>
 <script>{js}</script>
 </body>
