@@ -242,5 +242,100 @@
     "Unlocked for all carriers"
    ]
   ]
+ },
+ "HP EliteBook 840 G6": {
+  "title": "HP EliteBook 840 G6, Intel Core i5, 8GB RAM, 256GB SSD, Backlit Keyboard, Fingerprint Reader, Windows 11 Pro",
+  "brand": "HP",
+  "intro": "The HP EliteBook 840 G6 is a 14-inch business laptop with an Intel Core i5 processor, 8GB RAM, a 256GB SSD and Windows 11 Pro. It has a backlit keyboard, a fingerprint reader and a Full HD display, in a slim aluminium body.",
+  "features": [
+   "Intel Core i5 processor, quad-core",
+   "8GB DDR4 RAM",
+   "256GB M.2 NVMe SSD",
+   "14-inch Full HD (1920 x 1080) IPS anti-glare display",
+   "Backlit keyboard",
+   "Fingerprint reader",
+   "Windows 11 Pro",
+   "Bang & Olufsen audio and HD webcam",
+   "Wi-Fi 6 and Bluetooth 5.0",
+   "Aluminium body"
+  ],
+  "uses": [
+   "Office work: Word, Excel, PowerPoint and email, with smooth multitasking",
+   "Software development: Python, Java, C++ and web apps in editors like VS Code",
+   "Data analysis: Excel pivot tables, R, Jupyter notebooks and pandas",
+   "Web browsing and streaming at Full HD, with many tabs open",
+   "Video calls on Zoom and Teams with clear audio and video",
+   "Light graphic design in Photoshop and Illustrator at moderate resolutions"
+  ],
+  "specs": [
+   [
+    "Brand",
+    "HP"
+   ],
+   [
+    "Model",
+    "EliteBook 840 G6"
+   ],
+   [
+    "Operating system",
+    "Windows 11 Pro"
+   ],
+   [
+    "Processor",
+    "Intel Core i5, quad-core"
+   ],
+   [
+    "Memory",
+    "8GB DDR4"
+   ],
+   [
+    "Storage",
+    "256GB M.2 NVMe SSD"
+   ],
+   [
+    "Display",
+    "14-inch Full HD (1920 x 1080) IPS, anti-glare"
+   ],
+   [
+    "Graphics",
+    "Intel integrated graphics"
+   ],
+   [
+    "Keyboard",
+    "Backlit keyboard with pointing stick and ClickPad"
+   ],
+   [
+    "Fingerprint reader",
+    "Yes"
+   ],
+   [
+    "Webcam",
+    "HD (720p)"
+   ],
+   [
+    "Audio",
+    "Stereo speakers, Bang & Olufsen audio"
+   ],
+   [
+    "Wireless",
+    "Wi-Fi 6 (802.11ax), Bluetooth 5.0"
+   ],
+   [
+    "Security",
+    "TPM 2.0, fingerprint reader, Kensington nano security slot"
+   ],
+   [
+    "Body",
+    "Aluminium"
+   ],
+   [
+    "Power adapter",
+    "45W"
+   ]
+  ],
+  "box": [
+   "HP EliteBook 840 G6 laptop",
+   "AC adapter"
+  ]
  }
 }

@@ -262,6 +262,7 @@ def page(i):
     spec_html = ('<div class="box"><h2>Specifications</h2><table>%s</table></div>' % "".join(
         "<tr><td>%s</td><td>%s</td></tr>" % (E(k), E(v)) for k, v in specs)) if specs else ""
     intro_html = "<p>%s</p>" % E(ex["intro"]) if ex.get("intro") else ""
+    uses_html = ('<div class="box"><h2>Great for</h2><ul>%s</ul></div>' % "".join("<li>%s</li>" % E(x) for x in ex["uses"])) if ex.get("uses") else ""
     box_html = ('<div class="box"><h2>What\'s in the box</h2><ul>%s</ul></div>' % "".join("<li>%s</li>" % E(x) for x in ex["box"])) if ex.get("box") else ""
 
     # related: same category, same brand first
@@ -337,7 +338,7 @@ def page(i):
         css=CSS, catname=CATTITLE.get(CATSLUG.get(cat, ""), CAT.get(cat, cat)), catslug=CATSLUG.get(cat, ""), catnav=catnav(CATSLUG.get(cat, "")), name=E(name), img0=imgs[0] if imgs else p[4], thumbs=thumbs,
         brand=E(brand), brandlink=('<a href="/brand/%s">%s</a>' % (brand_slug(brand), E(brand))) if brand else "", h1=E(title_full), from_=from_, pricetxt=naira(price),
         oldtxt=('<s>%s</s><span class="save">Save %s</span>' % (naira(old), naira(old - price))) if old else "",
-        opts=opt_html, swaprow=('<div><b>Swap</b><span>Have an old phone? Send us its model and condition and we will tell you the swap price. <a href="%s" target="_blank" rel="noopener" style="color:#c24d00;font-weight:600">Ask about a swap</a></span></div>' % E(SWAP_URL)) if cat == "Phone" else "", wa=E(wa), intro=intro_html, feats=feat_html, specs=spec_html, boxes=box_html, rel=rel_box,
+        opts=opt_html, swaprow=('<div><b>Swap</b><span>Have an old phone? Send us its model and condition and we will tell you the swap price. <a href="%s" target="_blank" rel="noopener" style="color:#c24d00;font-weight:600">Ask about a swap</a></span></div>' % E(SWAP_URL)) if cat == "Phone" else "", wa=E(wa), intro=intro_html, feats=feat_html, specs=spec_html, boxes=uses_html + box_html, rel=rel_box,
         js=JS % (json.dumps(name, ensure_ascii=False), json.dumps(["/img/%s.webp" % n for n in imgs])))
 
 
