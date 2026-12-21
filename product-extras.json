@@ -339,22 +339,26 @@
   ]
  },
  "HP EliteBook x360 830 G8": {
-  "title": "HP EliteBook x360 830 G8, 11th Gen Intel Core i5, Touchscreen, 16GB RAM, 256GB SSD, Backlit Keyboard, Fingerprint Reader, Windows 11 (Bag and Mouse Included)",
+  "title": "HP EliteBook x360 830 G8, 11th Gen Intel Core i5, Touchscreen, 16GB RAM, 256GB SSD, Backlit Keyboard, Fingerprint Reader, Windows 11 Pro (Bag and Mouse Included)",
   "brand": "HP",
   "images": [
    "x830a",
    "x830b",
    "x830c"
   ],
-  "intro": "The HP EliteBook x360 830 G8 is a 2-in-1 business laptop with a touchscreen that folds back 360 degrees, so you can use it as a laptop, in tent mode or as a tablet. It has an 11th generation Intel Core i5 processor, 16GB RAM and a 256GB SSD, with a backlit keyboard and a fingerprint reader, and it runs Windows 11. A laptop bag and a mouse come with it.",
+  "intro": "The HP EliteBook x360 830 G8 is a 2-in-1 business laptop with a touchscreen that folds back 360 degrees, so you can use it as a laptop, in tent mode or as a tablet. It has an 11th generation Intel Core i5 processor, 16GB RAM and a 256GB SSD, with a backlit keyboard, a fingerprint reader and Bang & Olufsen audio, and it runs Windows 11 Pro. A laptop bag and a mouse come with it.",
   "features": [
-   "11th Gen Intel Core i5 processor",
+   "11th Gen Intel Core i5 processor, quad-core",
    "Touchscreen that folds back 360 degrees (laptop, tent and tablet modes)",
-   "16GB RAM",
-   "256GB SSD",
-   "Backlit keyboard",
-   "Fingerprint reader",
-   "Windows 11",
+   "16GB DDR4 RAM",
+   "256GB M.2 NVMe SSD",
+   "Full HD (1920 x 1080) IPS display",
+   "Backlit, spill-resistant keyboard",
+   "Fingerprint reader and TPM 2.0 security chip",
+   "Bang & Olufsen audio and HD webcam",
+   "Wi-Fi 6 and Bluetooth 5.0",
+   "Slim aluminium body, about 1.35 kg",
+   "Windows 11 Pro",
    "Laptop bag and mouse included"
   ],
   "specs": [
@@ -367,32 +371,64 @@
     "EliteBook x360 830 G8"
    ],
    [
+    "Operating system",
+    "Windows 11 Pro"
+   ],
+   [
     "Processor",
-    "11th Gen Intel Core i5"
+    "11th Gen Intel Core i5, quad-core, 8 threads (Hyper-Threading), Intel Turbo Boost"
    ],
    [
     "Memory",
-    "16GB RAM"
+    "16GB DDR4"
    ],
    [
     "Storage",
-    "256GB SSD"
+    "256GB M.2 NVMe SSD (PCIe 3.0 x4)"
    ],
    [
     "Display",
-    "13.3-inch touchscreen, 360-degree 2-in-1 hinge"
+    "13.3-inch Full HD (1920 x 1080) IPS touchscreen, anti-glare, 360-degree 2-in-1 hinge"
+   ],
+   [
+    "Graphics",
+    "Intel Iris Xe graphics"
    ],
    [
     "Keyboard",
-    "Backlit keyboard"
+    "Backlit, spill-resistant keyboard with pointing stick and ClickPad"
    ],
    [
     "Fingerprint reader",
     "Yes"
    ],
    [
-    "Operating system",
-    "Windows 11"
+    "Webcam",
+    "HD (720p) with built-in microphones"
+   ],
+   [
+    "Audio",
+    "Dual stereo speakers, Bang & Olufsen audio"
+   ],
+   [
+    "Wireless",
+    "Wi-Fi 6 (802.11ax), Bluetooth 5.0"
+   ],
+   [
+    "Security",
+    "TPM 2.0, fingerprint reader, Kensington nano security slot"
+   ],
+   [
+    "Battery",
+    "53 Wh"
+   ],
+   [
+    "Body",
+    "Aluminium, about 1.35 kg"
+   ],
+   [
+    "Power adapter",
+    "45W smart AC adapter"
    ],
    [
     "Included",
@@ -401,6 +437,7 @@
   ],
   "box": [
    "HP EliteBook x360 830 G8 laptop",
+   "AC adapter",
    "Laptop bag",
    "Mouse"
   ]
