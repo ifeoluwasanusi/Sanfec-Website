@@ -337,5 +337,72 @@
    "HP EliteBook 840 G6 laptop",
    "AC adapter"
   ]
+ },
+ "HP EliteBook x360 830 G8": {
+  "title": "HP EliteBook x360 830 G8, 11th Gen Intel Core i5, Touchscreen, 16GB RAM, 256GB SSD, Backlit Keyboard, Fingerprint Reader, Windows 11 (Bag and Mouse Included)",
+  "brand": "HP",
+  "images": [
+   "x830a",
+   "x830b",
+   "x830c"
+  ],
+  "intro": "The HP EliteBook x360 830 G8 is a 2-in-1 business laptop with a touchscreen that folds back 360 degrees, so you can use it as a laptop, in tent mode or as a tablet. It has an 11th generation Intel Core i5 processor, 16GB RAM and a 256GB SSD, with a backlit keyboard and a fingerprint reader, and it runs Windows 11. A laptop bag and a mouse come with it.",
+  "features": [
+   "11th Gen Intel Core i5 processor",
+   "Touchscreen that folds back 360 degrees (laptop, tent and tablet modes)",
+   "16GB RAM",
+   "256GB SSD",
+   "Backlit keyboard",
+   "Fingerprint reader",
+   "Windows 11",
+   "Laptop bag and mouse included"
+  ],
+  "specs": [
+   [
+    "Brand",
+    "HP"
+   ],
+   [
+    "Model",
+    "EliteBook x360 830 G8"
+   ],
+   [
+    "Processor",
+    "11th Gen Intel Core i5"
+   ],
+   [
+    "Memory",
+    "16GB RAM"
+   ],
+   [
+    "Storage",
+    "256GB SSD"
+   ],
+   [
+    "Display",
+    "13.3-inch touchscreen, 360-degree 2-in-1 hinge"
+   ],
+   [
+    "Keyboard",
+    "Backlit keyboard"
+   ],
+   [
+    "Fingerprint reader",
+    "Yes"
+   ],
+   [
+    "Operating system",
+    "Windows 11"
+   ],
+   [
+    "Included",
+    "Laptop bag and mouse"
+   ]
+  ],
+  "box": [
+   "HP EliteBook x360 830 G8 laptop",
+   "Laptop bag",
+   "Mouse"
+  ]
  }
 }

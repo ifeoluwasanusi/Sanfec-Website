@@ -57,7 +57,9 @@ if dups:
 def images_for(i):
     p = P[i]
     d = next((d for d in DL if d[1] == i), None)
-    if d:
+    if EX.get(p[1], {}).get("images"):
+        names = EX[p[1]]["images"]
+    elif d:
         names = d[5] if len(d) > 5 and d[5] else [d[2] + str(k) for k in range(1, d[3] + 1)]
     else:
         names = [n for n in (p[4], p[5]) if n]
