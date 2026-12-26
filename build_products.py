@@ -183,7 +183,7 @@ JS = """const Q="sanfec_quote",NAME=%s;
 const get=()=>{try{return JSON.parse(localStorage.getItem(Q)||"[]")}catch(e){return[]}};
 const n=()=>{document.querySelectorAll(".qn").forEach(e=>e.textContent=get().length)};n();
 document.querySelectorAll(".addq").forEach(b=>b.onclick=()=>{const l=get();if(!l.includes(NAME))l.push(NAME);try{localStorage.setItem(Q,JSON.stringify(l))}catch(e){}
-n();document.querySelectorAll(".addq").forEach(x=>{x.textContent="Added to quote ✓";x.classList.add("ok")})});
+n();window.dispatchEvent(new Event("sf:changed"));document.querySelectorAll(".addq").forEach(x=>{x.textContent="Added to quote ✓";x.classList.add("ok")})});
 const IM=%s,main=document.getElementById("main"),tn=document.getElementById("tn"),ga=document.querySelectorAll(".ga");let at=0;
 const show=k=>{at=(k+IM.length)%%IM.length;main.src=IM[at];[...tn.children].forEach((b,j)=>b.setAttribute("aria-current",j==at))};show(0);
 if(IM.length>1){ga.forEach(b=>b.style.display="grid");ga[0].onclick=()=>show(at-1);ga[1].onclick=()=>show(at+1);
@@ -329,9 +329,10 @@ def page(i):
 {specs}
 {rel}
 </main>
-<footer><div class="w"><div class="g"><div><b>Contact</b>Phone: <a href="tel:09068087130">09068087130</a>, <a href="tel:07045390372">07045390372</a><br>Email: <a href="mailto:info@sanfec.com">info@sanfec.com</a><br>Address: T&amp;K Plaza, No. 47, Taiwo Isale, adjacent ECWA Church, Ilorin, Kwara State<br>Instagram: <a href="https://www.instagram.com/sanfec_officials01" target="_blank" rel="noopener">@sanfec_officials01</a><br>Google: <a href="https://share.google/xrOroHmlfoXBeZV0s" target="_blank" rel="noopener">Find us on Google</a></div><div><b>Opening hours</b>Mon: 8:00am to 6:30pm<br>Tue to Fri: 8:30am to 6:00pm<br>Sat: 10:30am to 5:00pm<br>Sun: Closed</div><div><b>Shop</b><a href="/#shop">All products</a><br><a href="/#quote">Your quote list</a><br><a href="/#business">Corporate orders</a><br><a href="/#faq">FAQ</a></div></div><p style="margin-top:26px;font-size:.85rem">© 2026 Sanfec</p></div></footer>
+<footer><div class="w"><div class="g"><div><b>Contact</b>Phone: <a href="tel:09068087130">09068087130</a>, <a href="tel:07045390372">07045390372</a><br>Email: <a href="mailto:info@sanfec.com">info@sanfec.com</a><br>Address: T&amp;K Plaza, No. 47, Taiwo Isale, adjacent ECWA Church, Ilorin, Kwara State<br>Instagram: <a href="https://www.instagram.com/sanfec_officials01" target="_blank" rel="noopener">@sanfec_officials01</a><br>Google: <a href="https://share.google/xrOroHmlfoXBeZV0s" target="_blank" rel="noopener">Find us on Google</a></div><div><b>Opening hours</b>Mon: 8:00am to 6:30pm<br>Tue to Fri: 8:30am to 6:00pm<br>Sat: 10:30am to 5:00pm<br>Sun: Closed</div><div><b>Shop</b><a href="/#shop">All products</a><br><a href="/#quote">Your quote list</a><br><a href="/#business">Corporate orders</a><br><a href="/#faq">FAQ</a></div></div><p style="margin-top:26px;font-size:.85rem">© 2026 Sanfec · <a href="/privacy">Privacy notice</a></p></div></footer>
 <div class="bar"><strong>{from_}{pricetxt}</strong><a class="b" href="{wa}" target="_blank" rel="noopener">Order on WhatsApp</a></div>
 <script>{js}</script>
+<script src="/account.js" defer></script>
 </body>
 </html>
 """.format(
@@ -400,6 +401,7 @@ LIST_TPL = """<!DOCTYPE html>
 </main>
 @FOOT@
 <script>@JS@</script>
+<script src="/account.js" defer></script>
 </body>
 </html>
 """
@@ -457,7 +459,131 @@ for b_, n_ in bcount.most_common():
             "%s products" % b_, "Shop %s at Sanfec in Ilorin, with delivery across Nigeria. Order on WhatsApp or visit our shop." % kinds,
             '<a href="/#brands">Brands</a><span>/</span>%s' % E(b_), groups_, "c", "", SWAP_BANNER if b_ in ("Apple", "Samsung") else "")
 
-urls = [BASE + "/"] + ["%s/category/%s" % (BASE, s) for s, _, _, _ in CATS] + ["%s/brand/%s" % (BASE, brand_slug(b)) for b, _ in bcount.most_common()] + ["%s/product/%s" % (BASE, s) for s in slugs]
+
+# ---------- account, privacy and staff pages ----------
+ACC_CSS = """.acc{max-width:520px;padding-top:18px;padding-bottom:30px}.acc h1{font-size:1.6rem;margin-bottom:14px}.acc h2{font-size:1.1rem;margin-bottom:10px}
+.card{border:1px solid var(--l);border-radius:16px;padding:20px;margin-bottom:16px;background:#fff}
+.tabs{display:flex;gap:8px;margin-bottom:6px}.tabs button{flex:1;border:1px solid var(--l);background:#fff;border-radius:99px;padding:10px;font:inherit;font-weight:600;cursor:pointer;color:var(--t)}.tabs button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+.f label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 5px}.f input,.f textarea{width:100%;border:1px solid #cfcfcf;border-radius:10px;padding:12px;font:inherit;background:#fff;color:var(--t)}
+.f input:focus,.f textarea:focus{outline:2px solid var(--a);border-color:var(--a)}.f[hidden],#sf-off[hidden],#sf-out[hidden],#sf-in[hidden],#del-box[hidden],.card[hidden]{display:none}
+.pw{position:relative}.pw input{padding-right:70px}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font:inherit;font-weight:600;color:#c24d00;cursor:pointer;padding:8px}
+.f .b{width:100%;margin-top:16px}.f .chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:.9rem;font-weight:500}.f .chk input{width:20px;height:20px;flex:0 0 20px;margin:0}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px;background:#fdecea;color:#8a1f11;font-size:.9rem}.msg.good{background:#e8f7ee;color:#0a6b30}.msg[hidden]{display:none}
+.lnk{border:0;background:none;color:#c24d00;font:inherit;font-weight:600;cursor:pointer;padding:4px 0;text-decoration:underline}
+.ql{list-style:none;padding:0;margin:0 0 12px}.ql li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--l)}
+.note{color:var(--m);font-size:.9rem;margin-bottom:6px}.hello{font-size:1.1rem;font-weight:700;margin-bottom:12px}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.row .b{width:auto;margin:0}
+.doc h2{font-size:1.1rem;margin:22px 0 6px}.doc p,.doc li{color:#333;margin-bottom:8px}.doc ul{padding-left:20px}"""
+
+STATIC_TPL = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@TITLE@</title>
+<meta name="description" content="@DESC@">
+<meta name="robots" content="@ROBOTS@">
+<link rel="canonical" href="@URL@">
+<meta name="theme-color" content="#ff6400">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<style>@CSS@</style>
+</head>
+<body>
+@TOPHDR@
+<main class="w @CLS@">
+@BODY@
+</main>
+@FOOT@
+<script>try{document.querySelectorAll(".qn").forEach(function(e){e.textContent=JSON.parse(localStorage.getItem("sanfec_quote")||"[]").length})}catch(e){}</script>
+@SCRIPTS@
+<script src="/account.js" defer></script>
+</body>
+</html>
+"""
+
+
+def static_page(path, title, desc, body, scripts="", index=True, cls="acc"):
+    out = (STATIC_TPL.replace("@TITLE@", E(title)).replace("@DESC@", E(desc)).replace("@ROBOTS@", "index,follow" if index else "noindex,nofollow")
+           .replace("@URL@", "%s/%s" % (BASE, path)).replace("@CSS@", CSS + ACC_CSS).replace("@TOPHDR@", TOPHDR)
+           .replace("@CLS@", cls).replace("@BODY@", body).replace("@FOOT@", FOOT).replace("@SCRIPTS@", scripts))
+    open(path + ".html", "w", encoding="utf-8").write(out)
+
+
+def pwfield(i, label, ac, extra=""):
+    return ('<label for="%s">%s</label><div class="pw"><input id="%s" type="password" autocomplete="%s" required minlength="8" maxlength="128"%s>'
+            '<button type="button" data-eye="%s">Show</button></div>') % (i, label, i, ac, extra, i)
+
+
+ACCOUNT_BODY = """<h1>My account</h1>
+<div id="sf-off" class="card" hidden><p>Customer accounts are not available yet. You can still order on WhatsApp or send us a quote request.</p>
+<p style="margin-top:12px"><a class="b" href="https://wa.me/2349068087130" target="_blank" rel="noopener">Chat on WhatsApp</a></p></div>
+<div id="sf-out" class="card" hidden>
+<div class="tabs"><button type="button" data-tab="login" aria-pressed="true">Sign in</button><button type="button" data-tab="reg" aria-pressed="false">Create account</button></div>
+<form id="f-login" class="f" novalidate>
+<label for="l-email">Email address</label><input id="l-email" type="email" autocomplete="email" inputmode="email" required>
+""" + pwfield("l-pass", "Password", "current-password") + """
+<div class="msg" id="login-msg" hidden></div>
+<button class="b" id="login-btn" type="submit">Sign in</button>
+<p class="note" style="margin-top:12px"><a id="forgot" class="lnk" href="https://wa.me/2349068087130" target="_blank" rel="noopener">Forgot your password? Message us on WhatsApp</a></p>
+</form>
+<form id="f-reg" class="f" hidden novalidate>
+<label for="r-name">Full name</label><input id="r-name" type="text" autocomplete="name" required maxlength="80">
+<label for="r-phone">Phone number (WhatsApp)</label><input id="r-phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20">
+<label for="r-email">Email address</label><input id="r-email" type="email" autocomplete="email" inputmode="email" required>
+""" + pwfield("r-pass", "Password (at least 8 characters)", "new-password") + """
+<label class="chk"><input id="r-consent" type="checkbox"><span>I agree to the <a class="lnk" href="/privacy" target="_blank">privacy notice</a>.</span></label>
+<div class="msg" id="reg-msg" hidden></div>
+<button class="b" id="reg-btn" type="submit">Create account</button>
+</form>
+</div>
+<div id="sf-in" hidden>
+<p class="hello" id="hello"></p>
+<div class="card"><h2>My details</h2><p class="note">Email: <span id="p-email"></span></p>
+<form id="f-prof" class="f" novalidate>
+<label for="p-name">Full name</label><input id="p-name" type="text" autocomplete="name" maxlength="80">
+<label for="p-phone">Phone number (WhatsApp)</label><input id="p-phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20">
+<label for="p-addr">Delivery address (optional)</label><textarea id="p-addr" rows="3" autocomplete="street-address" maxlength="300"></textarea>
+<div class="msg" id="prof-msg" hidden></div>
+<button class="b" id="prof-btn" type="submit">Save details</button></form></div>
+<div class="card"><h2>My quote list</h2>
+<p class="note" id="q-empty">Your quote list is empty. Add products from the shop.</p>
+<ul class="ql" id="q-list"></ul>
+<button class="b" id="q-send" type="button">Send quote on WhatsApp</button>
+<p class="note" style="margin-top:10px">Your quote list is saved to your account, so it is here on every phone or computer you sign in on.</p></div>
+<div class="card"><h2>Change password</h2><form id="f-pass" class="f" novalidate>
+""" + pwfield("c-old", "Current password", "current-password") + pwfield("c-new", "New password (at least 8 characters)", "new-password") + """
+<div class="msg" id="pass-msg" hidden></div>
+<button class="b" id="pass-btn" type="submit">Change password</button></form></div>
+<div class="card"><div class="row"><button class="b o" id="out-btn" type="button">Sign out</button><button class="lnk" id="del-open" type="button">Delete my account</button></div>
+<div id="del-box" hidden><p class="note" style="margin-top:14px">This permanently deletes your account and the details we saved. Enter your password to confirm.</p>
+<form id="f-del" class="f" novalidate>""" + pwfield("d-pass", "Password", "current-password") + """
+<div class="msg" id="del-msg" hidden></div><button class="b" id="del-btn" type="submit">Yes, delete my account</button></form></div></div>
+</div>"""
+static_page("account", "My account | Sanfec", "Sign in or create a Sanfec account to save your quote list.", ACCOUNT_BODY,
+            '<script src="/account-page.js" defer></script>', index=False)
+
+PRIVACY_BODY = """<h1>Privacy notice</h1><p class="note">Last updated: December 2026</p><div class="doc">
+<h2>Who we are</h2><p>Sanfec, T&amp;K Plaza, No. 47, Taiwo Isale, adjacent ECWA Church, Ilorin, Kwara State. Email <a class="lnk" href="mailto:info@sanfec.com">info@sanfec.com</a> or call 09068087130.</p>
+<h2>If you do not create an account</h2><p>We do not collect personal details on this website. Your quote list stays on your own phone or computer. If you message or call us, we receive what you send us.</p>
+<h2>If you create an account</h2><p>We keep:</p><ul><li>your name, phone number and email address;</li><li>your delivery address, only if you add it;</li><li>your password, stored only in a scrambled form that we cannot read;</li><li>the products you add to your quote list.</li></ul>
+<h2>Why we keep it</h2><p>To let you sign in, to keep your quote list on every device you use, to fill in your details when you ask us for a quote, and to contact you about your quote or order.</p>
+<h2>Who sees it</h2><p>Only Sanfec. We do not sell your details and we do not share them with advertisers. They are stored in a secure cloud database run by our hosting providers.</p>
+<h2>Cookies</h2><p>When you sign in we use one cookie that keeps you signed in for up to 30 days. At the time of writing this website does not use advertising cookies. If that changes, we will update this notice.</p>
+<h2>Your choices</h2><p>You can see and change your details, or delete your account, at any time in <a class="lnk" href="/account">My account</a>. You can also email us and we will delete your account. We keep your details until you delete your account.</p>
+</div>"""
+static_page("privacy", "Privacy notice | Sanfec", "How Sanfec handles the personal details of customers who create an account.", PRIVACY_BODY, cls="acc doc")
+
+STAFF_BODY = """<h1>Staff: reset a customer password</h1>
+<div class="card"><p class="note">Enter the admin code and the customer's email. You will get a temporary password to send to the customer on WhatsApp. Ask them to change it after signing in.</p>
+<form id="f-staff" class="f" novalidate>
+<label for="s-token">Admin code</label><input id="s-token" type="password" autocomplete="off" required>
+<label for="s-email">Customer email</label><input id="s-email" type="email" autocomplete="off" required>
+<div class="msg" id="s-msg" hidden></div><button class="b" id="s-btn" type="submit">Reset password</button></form></div>"""
+STAFF_JS = """<script>document.getElementById("f-staff").addEventListener("submit",function(e){e.preventDefault();var m=document.getElementById("s-msg"),b=document.getElementById("s-btn");m.hidden=true;b.disabled=true;
+fetch("/api/staffreset",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:document.getElementById("s-token").value,email:document.getElementById("s-email").value})}).then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})}).then(function(r){b.disabled=false;m.hidden=false;
+if(r.ok){m.className="msg good";m.textContent="Temporary password: "+r.d.temporaryPassword}else{m.className="msg";m.textContent=r.d.error||"Something went wrong."}}).catch(function(){b.disabled=false;m.hidden=false;m.className="msg";m.textContent="Could not reach the server."})});</script>"""
+static_page("staff-reset", "Staff | Sanfec", "Staff only.", STAFF_BODY, STAFF_JS, index=False)
+
+urls = [BASE + "/", BASE + "/privacy"] + ["%s/category/%s" % (BASE, s) for s, _, _, _ in CATS] + ["%s/brand/%s" % (BASE, brand_slug(b)) for b, _ in bcount.most_common()] + ["%s/product/%s" % (BASE, s) for s in slugs]
 with open("sitemap.xml", "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for k, u in enumerate(urls):

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My account | Sanfec</title>
+<meta name="description" content="Sign in or create a Sanfec account to save your quote list.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://www.sanfec.com/account">
+<meta name="theme-color" content="#ff6400">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<style>:root{--a:#ff6400;--n:#0b0b0b;--t:#111;--m:#5f5f5f;--l:#e6e6e6;--s:#f5f5f5}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:#fff}
+a{color:inherit;text-decoration:none}img{max-width:100%}.w{max-width:1120px;margin:auto;padding:0 20px}
+.top{background:var(--n);color:#fff;text-align:center;padding:9px 14px;font-size:.85rem;font-weight:600}.top a b{color:#fff}
+header{border-bottom:1px solid var(--l);background:#fff;position:sticky;top:0;z-index:20}
+header .w{display:flex;align-items:center;gap:14px;height:62px}header img{height:24px;width:auto;display:block}.sp{flex:1}
+.back{font-weight:600;font-size:.9rem}.back:hover{color:var(--a)}
+.pill{background:#111;color:#fff;border-radius:99px;padding:9px 16px;font-weight:600;font-size:.9rem;white-space:nowrap}
+.bc{font-size:.85rem;color:var(--m);padding:16px 0 10px}.bc a:hover{color:var(--a)}.bc span{margin:0 6px}
+.pd{display:grid;gap:26px;grid-template-columns:minmax(0,1fr);padding-bottom:26px}
+@media(min-width:860px){.pd{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:44px}}
+.mw{position:relative;aspect-ratio:1;border:1px solid var(--l);border-radius:16px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.main{width:100%;height:100%;object-fit:contain;padding:14px}
+.ga{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid var(--l);background:#fff;font-size:1.5rem;line-height:1;cursor:pointer;display:none;place-items:center}
+.ga:hover{border-color:var(--a);color:var(--a)}.gp{left:10px}.gn{right:10px}
+.tn{display:flex;gap:10px;margin-top:12px;overflow-x:auto;padding-bottom:4px}
+.tn button{flex:0 0 auto;width:70px;height:70px;border:2px solid var(--l);border-radius:10px;background:#fff;padding:4px;cursor:pointer}
+.tn button[aria-current=true]{border-color:var(--a)}.tn img{width:100%;height:100%;object-fit:contain;display:block}
+.inf small{display:block;color:var(--m);font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:1.4rem;line-height:1.3;margin:4px 0 12px}@media(min-width:860px){h1{font-size:1.65rem}}
+.price{font-size:1.9rem;font-weight:800;line-height:1.1}.price s{font-size:1rem;font-weight:500;color:var(--m);margin-left:10px}
+.save{display:inline-block;margin-left:8px;background:#e8f7ee;color:#0a7a35;font-size:.8rem;font-weight:700;padding:3px 9px;border-radius:99px;vertical-align:middle}
+.note{color:var(--m);font-size:.9rem;margin-top:6px}
+.opts{margin:16px 0 0;border:1px solid var(--l);border-radius:12px;overflow:hidden}.opts div{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-top:1px solid var(--l)}
+.opts div:first-child{border-top:0;background:var(--s);font-weight:700;font-size:.85rem}
+.acts{display:grid;gap:10px;margin-top:20px}@media(min-width:520px){.acts{grid-template-columns:1fr 1fr}}
+.b{display:grid;place-items:center;text-align:center;border:2px solid var(--a);background:var(--a);color:#0b0b0b;font-weight:700;border-radius:99px;padding:13px 18px;font-size:1rem;cursor:pointer;font-family:inherit}
+.b:hover{background:#111;border-color:#111;color:#fff}.b.o{background:#fff;color:var(--t);border-color:#111}.b.o:hover{background:#111;color:#fff}
+.b.full{grid-column:1/-1}.ok{background:#111!important;border-color:#111!important;color:#fff!important}
+.tr{display:grid;gap:8px;margin-top:20px;font-size:.92rem;color:var(--m)}.tr div{display:flex;gap:10px}.tr b{color:var(--t);flex:0 0 74px}
+.box{border:1px solid var(--l);border-radius:16px;padding:22px;margin-bottom:18px}
+.box h2{font-size:1.15rem;margin-bottom:12px}.box p{margin-bottom:10px}
+.box ul{padding-left:20px;display:grid;gap:6px}
+table{width:100%;border-collapse:collapse;font-size:.95rem}td{padding:10px 12px;border-top:1px solid var(--l);vertical-align:top}
+tr:first-child td{border-top:0}td:first-child{width:42%;background:var(--s);font-weight:600}
+.rel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(min-width:760px){.rel{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rc{border:1px solid var(--l);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.rc:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(0,0,0,.1);border-color:#ffc9a3}
+.rc img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:8px}.rc h3{font-size:.92rem;line-height:1.35}.rc b{margin-top:auto}
+footer{background:var(--n);color:#bbb;padding:44px 0 28px;margin-top:30px;font-size:.92rem}footer b{display:block;color:#fff;margin-bottom:8px}
+footer .g{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}footer a:hover{color:var(--a)}
+.cn{border-bottom:1px solid var(--l);background:#fff}.cn .w{display:flex;gap:4px;overflow-x:auto}
+.cn a{flex:0 0 auto;padding:11px 12px;font-size:.88rem;font-weight:600;white-space:nowrap;border-bottom:2px solid transparent}
+.cn a:hover,.cn a[aria-current=page]{color:#c24d00;border-color:var(--a)}
+.lh{padding:8px 0 6px}.lh h1{font-size:1.7rem;line-height:1.25;margin-bottom:6px}.lh p{color:var(--m);max-width:62ch}
+.tb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:18px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{border:1px solid var(--l);background:#fff;border-radius:99px;padding:7px 14px;font:inherit;font-size:.88rem;cursor:pointer}
+.chips button:hover{border-color:#111}.chips button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+.srt{display:flex;gap:10px;align-items:center;font-size:.88rem;color:var(--m)}.srt select{border:1px solid var(--l);border-radius:8px;padding:8px 10px;font:inherit;color:var(--t);background:#fff}
+.cnt{font-size:.88rem;color:var(--m);margin-bottom:12px}
+.gh{grid-column:1/-1;display:flex;gap:8px;align-items:baseline;font-size:1.15rem;font-weight:800;margin:14px 0 0;padding-bottom:8px;border-bottom:2px solid var(--a)}.gh:first-child{margin-top:0}.gh span{font-size:.85rem;font-weight:500;color:var(--m)}.gh[hidden]{display:none}
+.pg{display:grid;gap:26px 14px;grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:760px){.pg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pc{display:flex;flex-direction:column;gap:3px;position:relative}.pc[hidden]{display:none}
+.pc .ph{position:relative;background:#f3f3f3;aspect-ratio:1;overflow:hidden}
+.pc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;padding:10px;transition:transform .4s}
+.pc:hover .ph img{transform:scale(1.06)}
+.pc .bd{position:absolute;left:0;top:0;z-index:2;background:var(--a);color:#0b0b0b;font-size:.72rem;font-weight:700;padding:4px 9px}
+.pc small{margin-top:9px;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--m);min-height:1em}
+.pc h3{font-size:.92rem;line-height:1.35;font-weight:600}.pc:hover h3{color:#c24d00}
+.pc .pp{font-weight:800;color:#c24d00;margin-top:2px}.pc .pp s{color:var(--m);font-weight:400;font-size:.82rem;margin-left:6px}
+.bc a{color:inherit}.inf small a:hover{color:#c24d00}
+.sw{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;background:#111;color:#fff;border-radius:16px;padding:22px;margin:6px 0 4px}.sw h2{font-size:1.2rem;margin-bottom:4px}.sw p{color:#cfcfcf;max-width:52ch;margin:0}.sw .b{white-space:nowrap}.sw .b:hover{background:#fff;border-color:#fff;color:#111}
+.bar{display:none}@media(max-width:859px){.bar{display:flex;gap:10px;align-items:center;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--l);padding:10px 14px}
+.bar strong{font-size:1.1rem;flex:0 0 auto}.bar .b{flex:1;padding:11px 14px}body{padding-bottom:70px}}.acc{max-width:520px;padding-top:18px;padding-bottom:30px}.acc h1{font-size:1.6rem;margin-bottom:14px}.acc h2{font-size:1.1rem;margin-bottom:10px}
+.card{border:1px solid var(--l);border-radius:16px;padding:20px;margin-bottom:16px;background:#fff}
+.tabs{display:flex;gap:8px;margin-bottom:6px}.tabs button{flex:1;border:1px solid var(--l);background:#fff;border-radius:99px;padding:10px;font:inherit;font-weight:600;cursor:pointer;color:var(--t)}.tabs button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+.f label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 5px}.f input,.f textarea{width:100%;border:1px solid #cfcfcf;border-radius:10px;padding:12px;font:inherit;background:#fff;color:var(--t)}
+.f input:focus,.f textarea:focus{outline:2px solid var(--a);border-color:var(--a)}.f[hidden],#sf-off[hidden],#sf-out[hidden],#sf-in[hidden],#del-box[hidden],.card[hidden]{display:none}
+.pw{position:relative}.pw input{padding-right:70px}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font:inherit;font-weight:600;color:#c24d00;cursor:pointer;padding:8px}
+.f .b{width:100%;margin-top:16px}.f .chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:.9rem;font-weight:500}.f .chk input{width:20px;height:20px;flex:0 0 20px;margin:0}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px;background:#fdecea;color:#8a1f11;font-size:.9rem}.msg.good{background:#e8f7ee;color:#0a6b30}.msg[hidden]{display:none}
+.lnk{border:0;background:none;color:#c24d00;font:inherit;font-weight:600;cursor:pointer;padding:4px 0;text-decoration:underline}
+.ql{list-style:none;padding:0;margin:0 0 12px}.ql li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--l)}
+.note{color:var(--m);font-size:.9rem;margin-bottom:6px}.hello{font-size:1.1rem;font-weight:700;margin-bottom:12px}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.row .b{width:auto;margin:0}
+.doc h2{font-size:1.1rem;margin:22px 0 6px}.doc p,.doc li{color:#333;margin-bottom:8px}.doc ul{padding-left:20px}</style>
+</head>
+<body>
+<div class="top"><a href="tel:09068087130">Nationwide Delivery. Call to Order: <b>09068087130</b></a></div>
+<header><div class="w"><a href="/"><img src="/img/logo-lockup.webp" alt="Sanfec" width="682" height="115"></a><span class="sp"></span><a class="back" href="/#shop">Shop</a><a class="pill" href="/#quote">Quote list (<span class="qn">0</span>)</a></div></header>
+<main class="w acc">
+<h1>My account</h1>
+<div id="sf-off" class="card" hidden><p>Customer accounts are not available yet. You can still order on WhatsApp or send us a quote request.</p>
+<p style="margin-top:12px"><a class="b" href="https://wa.me/2349068087130" target="_blank" rel="noopener">Chat on WhatsApp</a></p></div>
+<div id="sf-out" class="card" hidden>
+<div class="tabs"><button type="button" data-tab="login" aria-pressed="true">Sign in</button><button type="button" data-tab="reg" aria-pressed="false">Create account</button></div>
+<form id="f-login" class="f" novalidate>
+<label for="l-email">Email address</label><input id="l-email" type="email" autocomplete="email" inputmode="email" required>
+<label for="l-pass">Password</label><div class="pw"><input id="l-pass" type="password" autocomplete="current-password" required minlength="8" maxlength="128"><button type="button" data-eye="l-pass">Show</button></div>
+<div class="msg" id="login-msg" hidden></div>
+<button class="b" id="login-btn" type="submit">Sign in</button>
+<p class="note" style="margin-top:12px"><a id="forgot" class="lnk" href="https://wa.me/2349068087130" target="_blank" rel="noopener">Forgot your password? Message us on WhatsApp</a></p>
+</form>
+<form id="f-reg" class="f" hidden novalidate>
+<label for="r-name">Full name</label><input id="r-name" type="text" autocomplete="name" required maxlength="80">
+<label for="r-phone">Phone number (WhatsApp)</label><input id="r-phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20">
+<label for="r-email">Email address</label><input id="r-email" type="email" autocomplete="email" inputmode="email" required>
+<label for="r-pass">Password (at least 8 characters)</label><div class="pw"><input id="r-pass" type="password" autocomplete="new-password" required minlength="8" maxlength="128"><button type="button" data-eye="r-pass">Show</button></div>
+<label class="chk"><input id="r-consent" type="checkbox"><span>I agree to the <a class="lnk" href="/privacy" target="_blank">privacy notice</a>.</span></label>
+<div class="msg" id="reg-msg" hidden></div>
+<button class="b" id="reg-btn" type="submit">Create account</button>
+</form>
+</div>
+<div id="sf-in" hidden>
+<p class="hello" id="hello"></p>
+<div class="card"><h2>My details</h2><p class="note">Email: <span id="p-email"></span></p>
+<form id="f-prof" class="f" novalidate>
+<label for="p-name">Full name</label><input id="p-name" type="text" autocomplete="name" maxlength="80">
+<label for="p-phone">Phone number (WhatsApp)</label><input id="p-phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20">
+<label for="p-addr">Delivery address (optional)</label><textarea id="p-addr" rows="3" autocomplete="street-address" maxlength="300"></textarea>
+<div class="msg" id="prof-msg" hidden></div>
+<button class="b" id="prof-btn" type="submit">Save details</button></form></div>
+<div class="card"><h2>My quote list</h2>
+<p class="note" id="q-empty">Your quote list is empty. Add products from the shop.</p>
+<ul class="ql" id="q-list"></ul>
+<button class="b" id="q-send" type="button">Send quote on WhatsApp</button>
+<p class="note" style="margin-top:10px">Your quote list is saved to your account, so it is here on every phone or computer you sign in on.</p></div>
+<div class="card"><h2>Change password</h2><form id="f-pass" class="f" novalidate>
+<label for="c-old">Current password</label><div class="pw"><input id="c-old" type="password" autocomplete="current-password" required minlength="8" maxlength="128"><button type="button" data-eye="c-old">Show</button></div><label for="c-new">New password (at least 8 characters)</label><div class="pw"><input id="c-new" type="password" autocomplete="new-password" required minlength="8" maxlength="128"><button type="button" data-eye="c-new">Show</button></div>
+<div class="msg" id="pass-msg" hidden></div>
+<button class="b" id="pass-btn" type="submit">Change password</button></form></div>
+<div class="card"><div class="row"><button class="b o" id="out-btn" type="button">Sign out</button><button class="lnk" id="del-open" type="button">Delete my account</button></div>
+<div id="del-box" hidden><p class="note" style="margin-top:14px">This permanently deletes your account and the details we saved. Enter your password to confirm.</p>
+<form id="f-del" class="f" novalidate><label for="d-pass">Password</label><div class="pw"><input id="d-pass" type="password" autocomplete="current-password" required minlength="8" maxlength="128"><button type="button" data-eye="d-pass">Show</button></div>
+<div class="msg" id="del-msg" hidden></div><button class="b" id="del-btn" type="submit">Yes, delete my account</button></form></div></div>
+</div>
+</main>
+<footer><div class="w"><div class="g"><div><b>Contact</b>Phone: <a href="tel:09068087130">09068087130</a>, <a href="tel:07045390372">07045390372</a><br>Email: <a href="mailto:info@sanfec.com">info@sanfec.com</a><br>Address: T&amp;K Plaza, No. 47, Taiwo Isale, adjacent ECWA Church, Ilorin, Kwara State<br>Instagram: <a href="https://www.instagram.com/sanfec_officials01" target="_blank" rel="noopener">@sanfec_officials01</a><br>Google: <a href="https://share.google/xrOroHmlfoXBeZV0s" target="_blank" rel="noopener">Find us on Google</a></div><div><b>Opening hours</b>Mon: 8:00am to 6:30pm<br>Tue to Fri: 8:30am to 6:00pm<br>Sat: 10:30am to 5:00pm<br>Sun: Closed</div><div><b>Shop</b><a href="/#shop">All products</a><br><a href="/#quote">Your quote list</a><br><a href="/#business">Corporate orders</a><br><a href="/#faq">FAQ</a></div></div><p style="margin-top:26px;font-size:.85rem">© 2026 Sanfec · <a href="/privacy">Privacy notice</a></p></div></footer>
+<script>try{document.querySelectorAll(".qn").forEach(function(e){e.textContent=JSON.parse(localStorage.getItem("sanfec_quote")||"[]").length})}catch(e){}</script>
+<script src="/account-page.js" defer></script>
+<script src="/account.js" defer></script>
+</body>
+</html>
